@@ -12,7 +12,7 @@
   },
   "devDependencies": {
     "serve": "^14.2.8",
-    "wrangler": "^4.166.0"
+    "wrangler": "^4.169.1"
   },
   "overrides": {
     "compression": "^1.8.2"
