@@ -17,6 +17,13 @@ migrations_dir = "migrations"
 [triggers]
 crons = ["0 4 * * *"]
 
+# Cloudflare email sending, used when EMAIL_TRANSPORT = "cloudflare".
+# On the free plan, recipients must be verified destination addresses
+# (Email Service > Email Routing > Destination Addresses).
+[[send_email]]
+name = "EMAIL"
+allowed_destination_addresses = [""]
+
 [vars]
 # Comma-separated list of sites allowed to read and post comments.
 ALLOWED_ORIGINS = "https://user.github.io,https://website.dev"
@@ -27,15 +34,20 @@ TURNSTILE_SITE_KEY = ""
 # Max comments per IP per hour.
 RATE_LIMIT_PER_HOUR = "10"
 
-# Email notifications over SMTP. Uncomment and fill in to enable; also set the SMTP_PASS secret.
+
+# Email notifications. "cloudflare" uses the [[send_email]] binding above; "smtp" uses the SMTP_* settings.
+# Leave unset to use whichever is configured, preferring Cloudflare.
+EMAIL_TRANSPORT = "cloudflare"
+NOTIFY_EMAIL = ""     # comma-separated recipients
+NOTIFY_FROM = ""      # must be on a domain set up in Cloudflare Email Service
+NOTIFY_FROM_NAME = ""
+
+# SMTP transport. Also set the SMTP_PASS secret.
 # Port 25 is blocked on Workers. Use 587 (STARTTLS) or 465 (TLS).
 SMTP_HOST = ""
 SMTP_PORT = "587"
 SMTP_SECURE = "starttls"            # "starttls", "tls" or "none". Defaults to "tls" on port 465.
 SMTP_USER = ""
-SMTP_FROM = ""  # defaults to SMTP_USER
-SMTP_FROM_NAME = ""
-NOTIFY_EMAIL = ""    # comma-separated recipients
 
 # Secrets (set with `npx wrangler secret put <NAME>`):
 #   ADMIN_TOKEN         required, protects /admin.html and /api/admin/*
